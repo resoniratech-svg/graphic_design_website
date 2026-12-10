@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#eef2f6"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bannerGrad" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="50%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="standeeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#3b0764"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="35%" stop-color="#e2e8f0"/>
+      <stop offset="65%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <filter id="shadowLg" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+    <filter id="shadowSm" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#spot)"/>
+  <!-- Floor horizon -->
+  <rect x="0" y="610" width="1200" height="190" fill="#e2e8f0" opacity="0.65"/>
+  <line x1="0" y1="610" x2="1200" y2="610" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Wide Storefront Flex Banner Backdrop -->
+  <g filter="url(#shadowLg)" transform="translate(80, 110)">
+    <rect x="0" y="0" width="660" height="360" rx="10" fill="#ffffff"/>
+    <rect x="14" y="14" width="632" height="332" rx="6" fill="url(#bannerGrad)"/>
+    <!-- Decorative diagonal light -->
+    <polygon points="360,14 646,14 646,240 250,346" fill="#38bdf8" opacity="0.14"/>
+    <circle cx="545" cy="115" r="76" fill="#a855f7" opacity="0.22"/>
+    <circle cx="575" cy="145" r="46" fill="#38bdf8" opacity="0.28"/>
+
+    <!-- Grommets -->
+    <g fill="#e2e8f0" stroke="#64748b" stroke-width="1.5">
+      <circle cx="28" cy="28" r="5"/><circle cx="220" cy="28" r="5"/><circle cx="440" cy="28" r="5"/><circle cx="632" cy="28" r="5"/>
+      <circle cx="28" cy="332" r="5"/><circle cx="220" cy="332" r="5"/><circle cx="440" cy="332" r="5"/><circle cx="632" cy="332" r="5"/>
+    </g>
+
+    <!-- Banner Typography -->
+    <rect x="52" y="64" width="136" height="26" rx="13" fill="#38bdf8" opacity="0.25"/>
+    <text x="120" y="81" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#e0f2fe" letter-spacing="2">GRAND OPENING</text>
+    <text x="52" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffffff" letter-spacing="-0.5">MEGA RETAIL</text>
+    <text x="52" y="195" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800" fill="#7dd3fc" letter-spacing="-0.5">SHOWROOM</text>
+    <text x="52" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="500" fill="#e2e8f0">UV-Resistant Outdoor Vinyl • High-DPI Large Format</text>
+
+    <rect x="52" y="268" width="175" height="40" rx="8" fill="#ffffff"/>
+    <text x="139" y="293" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#5b21b6" letter-spacing="0.5">VISIT US TODAY</text>
+  </g>
+
+  <!-- Retractable Roll-Up Standee Banner (Right) -->
+  <g filter="url(#shadowLg)" transform="translate(800, 90)">
+    <!-- Top Clamp Rail -->
+    <rect x="-4" y="0" width="278" height="14" rx="4" fill="url(#metal)"/>
+    <!-- Banner Print Surface -->
+    <rect x="4" y="14" width="262" height="536" fill="url(#standeeGrad)"/>
+    <polygon points="4,190 266,95 266,280 4,375" fill="#7c3aed" opacity="0.25"/>
+    <circle cx="205" cy="115" r="55" fill="#38bdf8" opacity="0.22"/>
+
+    <text x="135" y="76" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#38bdf8" letter-spacing="2.5">EXHIBITION SERIES</text>
+    <text x="135" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#ffffff">SUMMIT</text>
+    <text x="135" y="164" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#c4b5fd">2026</text>
+
+    <!-- Graphic Card inside Standee -->
+    <rect x="30" y="210" width="210" height="150" rx="12" fill="#ffffff" opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
+    <rect x="48" y="232" width="110" height="10" rx="5" fill="#38bdf8"/>
+    <rect x="48" y="256" width="170" height="8" rx="4" fill="#e2e8f0" opacity="0.7"/>
+    <rect x="48" y="274" width="145" height="8" rx="4" fill="#e2e8f0" opacity="0.5"/>
+    <rect x="48" y="308" width="90" height="28" rx="6" fill="#ffffff"/>
+    <text x="93" y="326" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#4c1d95">BOOTH #14</text>
+
+    <text x="135" y="455" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#cbd5e1">3 × 6 FT ROLL-UP</text>
+    <text x="135" y="476" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">STAR FLEX / SATIN MEDIA</text>
+
+    <!-- Aluminum Base -->
+    <rect x="-12" y="550" width="294" height="26" rx="8" fill="url(#metal)"/>
+    <rect x="20" y="576" width="38" height="8" rx="3" fill="#475569"/>
+    <rect x="212" y="576" width="38" height="8" rx="3" fill="#475569"/>
+  </g>
+
+  <!-- Studio Floor Vinyl Swatch Sample (Foreground Left) -->
+  <g filter="url(#shadowSm)" transform="translate(135, 535) rotate(-4)">
+    <rect x="0" y="0" width="290" height="145" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="14" y="14" width="262" height="82" rx="4" fill="#0f172a"/>
+    <rect x="28" y="28" width="52" height="52" rx="6" fill="#6d28d9"/>
+    <rect x="92" y="32" width="150" height="12" rx="4" fill="#ffffff"/>
+    <rect x="92" y="54" width="110" height="8" rx="4" fill="#38bdf8"/>
+    <text x="16" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" letter-spacing="1">BLACKOUT &amp; BACKLIT FLEX MEDIA</text>
+  </g>
+</svg>

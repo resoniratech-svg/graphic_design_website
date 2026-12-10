@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bgInv" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf8ff"/>
+      <stop offset="50%" stop-color="#f1eef9"/>
+      <stop offset="100%" stop-color="#e5e9f2"/>
+    </linearGradient>
+    <linearGradient id="envGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ede9fe"/>
+      <stop offset="100%" stop-color="#ddd6fe"/>
+    </linearGradient>
+    <linearGradient id="foilPurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d28d9"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <radialGradient id="waxGold" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </radialGradient>
+    <filter id="cardDrop" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#1e1b4b" flood-opacity="0.22"/>
+    </filter>
+    <filter id="softDrop" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1e1b4b" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bgInv)"/>
+  <circle cx="950" cy="150" r="240" fill="#e0f2fe" opacity="0.55"/>
+  <circle cx="220" cy="650" r="220" fill="#ede9fe" opacity="0.6"/>
+
+  <!-- Lavender Envelope with Wax Seal -->
+  <g filter="url(#cardDrop)" transform="translate(560, 265) rotate(7)">
+    <rect x="0" y="0" width="490" height="340" rx="10" fill="url(#envGrad)" stroke="#c4b5fd" stroke-width="1.5"/>
+    <polygon points="0,0 490,0 245,195" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+    <g filter="url(#softDrop)">
+      <circle cx="245" cy="188" r="34" fill="url(#waxGold)"/>
+      <circle cx="245" cy="188" r="26" fill="none" stroke="#fef3c7" stroke-width="1.5" opacity="0.7"/>
+      <text x="245" y="195" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#fffbeb" letter-spacing="1">A&amp;R</text>
+    </g>
+  </g>
+
+  <!-- RSVP Detail Card -->
+  <g filter="url(#cardDrop)" transform="translate(740, 95) rotate(5)">
+    <rect x="0" y="0" width="280" height="190" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="16" y="16" width="248" height="158" rx="4" fill="none" stroke="#c4b5fd" stroke-width="1.2"/>
+    <text x="140" y="54" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0284c7" letter-spacing="3">KINDLY REPLY</text>
+    <text x="140" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#0f172a">Save the Evening</text>
+    <line x1="65" y1="115" x2="215" y2="115" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="85" y1="140" x2="195" y2="140" stroke="#cbd5e1" stroke-width="1.5"/>
+  </g>
+
+  <!-- Main Pearl Cardstock Invitation -->
+  <g filter="url(#cardDrop)" transform="translate(210, 95) rotate(-4)">
+    <rect x="0" y="0" width="430" height="585" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <!-- Double Foil Border -->
+    <rect x="24" y="24" width="382" height="537" rx="4" fill="none" stroke="url(#foilPurple)" stroke-width="2.2"/>
+    <rect x="33" y="33" width="364" height="519" rx="2" fill="none" stroke="#ddd6fe" stroke-width="1"/>
+
+    <!-- Minimal Botanical Crest -->
+    <g transform="translate(215, 100)" stroke="url(#foilPurple)" stroke-width="1.6" fill="none">
+      <circle cx="0" cy="0" r="22" opacity="0.35"/>
+      <path d="M-14,6 C-6,-10 6,-10 14,6"/>
+      <path d="M0,-16 L0,16"/>
+    </g>
+
+    <text x="215" y="162" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#6d28d9" letter-spacing="3.5">TOGETHER WITH THEIR FAMILIES</text>
+
+    <text x="215" y="242" text-anchor="middle" font-family="Georgia, serif" font-size="48" fill="#0f172a">Aarav</text>
+    <text x="215" y="286" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="28" fill="#0284c7">&amp;</text>
+    <text x="215" y="340" text-anchor="middle" font-family="Georgia, serif" font-size="48" fill="#0f172a">Rhea</text>
+
+    <line x1="125" y1="380" x2="305" y2="380" stroke="url(#foilPurple)" stroke-width="2"/>
+
+    <text x="215" y="424" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#334155" letter-spacing="2.2">SATURDAY • 18 OCTOBER</text>
+    <text x="215" y="458" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748b">The Grand Conservatory Gardens</text>
+    <text x="215" y="480" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748b">7:00 PM Onwards • Dinner &amp; Celebration</text>
+    <text x="215" y="528" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#7c3aed" letter-spacing="2">350 GSM TEXTURED PEARL STOCK</text>
+  </g>
+</svg>

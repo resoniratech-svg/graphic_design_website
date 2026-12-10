@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bgL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="brandBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <filter id="paperDrop" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bgL)"/>
+  <circle cx="960" cy="200" r="250" fill="#ede9fe" opacity="0.5"/>
+
+  <!-- Presentation Folder Back -->
+  <g filter="url(#paperDrop)" transform="translate(620, 120) rotate(5)">
+    <rect x="0" y="0" width="420" height="540" rx="10" fill="#0f172a"/>
+    <rect x="0" y="0" width="420" height="10" rx="5" fill="url(#brandBar)"/>
+    <circle cx="80" cy="95" r="24" fill="#6d28d9"/>
+    <circle cx="96" cy="95" r="14" fill="#38bdf8" opacity="0.9"/>
+    <text x="122" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">VANGUARD</text>
+    <text x="122" y="114" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="2.5">CORPORATE SUITE</text>
+    <rect x="56" y="445" width="190" height="8" rx="4" fill="#334155"/>
+    <rect x="56" y="465" width="140" height="8" rx="4" fill="#1e293b"/>
+  </g>
+
+  <!-- A4 Corporate Letterhead Sheet -->
+  <g filter="url(#paperDrop)" transform="translate(170, 80) rotate(-3)">
+    <rect x="0" y="0" width="470" height="630" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="0" y="0" width="470" height="12" rx="3" fill="url(#brandBar)"/>
+
+    <!-- Header -->
+    <rect x="44" y="48" width="38" height="38" rx="9" fill="url(#brandBar)"/>
+    <text x="96" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#0f172a">VANGUARD CORP</text>
+    <text x="96" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b" letter-spacing="2">STRATEGIC ADVISORY</text>
+    <text x="426" y="65" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b">100 GSM Bond Paper</text>
+    <text x="426" y="81" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#6d28d9">hello@vanguard.co</text>
+
+    <line x1="44" y1="112" x2="426" y2="112" stroke="#e2e8f0" stroke-width="1.5"/>
+
+    <!-- Letter Content Lines -->
+    <rect x="44" y="148" width="140" height="10" rx="5" fill="#0f172a" opacity="0.85"/>
+    <rect x="44" y="182" width="365" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="44" y="204" width="382" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="44" y="226" width="340" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="44" y="248" width="375" height="8" rx="4" fill="#cbd5e1"/>
+
+    <rect x="44" y="294" width="382" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="44" y="316" width="355" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="44" y="338" width="382" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="44" y="360" width="260" height="8" rx="4" fill="#cbd5e1"/>
+
+    <!-- Watermark Emblem -->
+    <circle cx="235" cy="440" r="55" fill="#6d28d9" opacity="0.05"/>
+
+    <!-- Signature -->
+    <rect x="44" y="485" width="120" height="8" rx="4" fill="#475569"/>
+    <rect x="44" y="505" width="90" height="7" rx="3.5" fill="#94a3b8"/>
+
+    <!-- Footer Strip -->
+    <rect x="0" y="588" width="470" height="42" fill="#f8fafc"/>
+    <line x1="0" y1="588" x2="470" y2="588" stroke="#e2e8f0"/>
+    <text x="44" y="614" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b">OFFICIAL LETTERHEAD • EXECUTIVE BOND STOCK</text>
+  </g>
+
+  <!-- Matching #10 Envelope -->
+  <g filter="url(#paperDrop)" transform="translate(520, 445) rotate(-4)">
+    <rect x="0" y="0" width="490" height="225" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="0" y="0" width="14" height="225" rx="4" fill="url(#brandBar)"/>
+    <rect x="36" y="28" width="24" height="24" rx="6" fill="url(#brandBar)"/>
+    <text x="70" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#0f172a">VANGUARD CORP</text>
+    <rect x="36" y="100" width="210" height="65" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="141" y="137" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#64748b">CUSTOM #10 ENVELOPE</text>
+  </g>
+</svg>
