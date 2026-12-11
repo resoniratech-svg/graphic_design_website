@@ -37,7 +37,7 @@ export const HowItWorks: React.FC = () => {
   return (
     <section
       id="how-it-works"
-      className="py-16 sm:py-22 bg-gradient-to-b from-slate-50 via-white to-slate-50 border-y border-slate-200/70"
+      className="py-16 sm:py-22 bg-gradient-to-r from-rose-100/70 via-amber-100/75 to-emerald-100/65 bg-animated-pastel border-y border-amber-200/60"
     >
       <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <SectionHeading

@@ -62,7 +62,10 @@ const HIGHLIGHTS = [
 
 export const WhyChooseUs: React.FC = () => {
   return (
-    <section id="why-choose-us" className="py-16 sm:py-22 bg-white">
+    <section
+      id="why-choose-us"
+      className="py-16 sm:py-22 bg-gradient-to-br from-amber-100/75 via-orange-50/70 to-rose-100/70 bg-animated-pastel border-t border-amber-200/60"
+    >
       <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Why Choose Us"

@@ -179,8 +179,80 @@
   }
 }
 
+@keyframes emojiWave {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-5px) scale(1.14) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(0px) scale(1.03) rotate(3deg);
+  }
+}
+
+@keyframes softGradientDrift {
+  0% {
+    background-position: 0% 40%;
+  }
+  50% {
+    background-position: 100% 60%;
+  }
+  100% {
+    background-position: 0% 40%;
+  }
+}
+
+@keyframes ambientOrbFloat {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate3d(28px, -20px, 0px) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-18px, 16px, 0px) scale(0.95);
+  }
+}
+
+@keyframes ambientOrbDrift {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  40% {
+    transform: translate3d(-26px, 22px, 0px) scale(1.1);
+  }
+  75% {
+    transform: translate3d(20px, -14px, 0px) scale(0.94);
+  }
+}
+
+.bg-animated-pastel {
+  background-size: 240% 240%;
+  animation: softGradientDrift 9s ease-in-out infinite;
+}
+
+.animate-orb-float {
+  animation: ambientOrbFloat 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-orb-drift {
+  animation: ambientOrbDrift 8.5s ease-in-out infinite;
+  will-change: transform;
+}
+
 .animate-float-slow {
   animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-emoji-wave {
+  display: inline-block;
+  animation: emojiWave 2.6s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-cta-pop {
@@ -271,7 +343,11 @@
   .animate-float-slow,
   .animate-fade-in-up,
   .animate-cta-pop,
-  .animate-cta-pop-delayed {
+  .animate-cta-pop-delayed,
+  .animate-emoji-wave,
+  .bg-animated-pastel,
+  .animate-orb-float,
+  .animate-orb-drift {
     animation: none;
   }
 

@@ -8,6 +8,83 @@ interface ServiceCardProps {
   service: PrintService;
 }
 
+interface HoverColorTheme {
+  cardBg: string;
+  border: string;
+  shadow: string;
+  accent: string;
+}
+
+const HOVER_COLOR_THEMES: HoverColorTheme[] = [
+  {
+    cardBg: '#FEF2F2',
+    border: '#FCA5A5',
+    shadow: 'rgba(220, 38, 38, 0.22)',
+    accent: '#B91C1C',
+  },
+  {
+    cardBg: '#EFF6FF',
+    border: '#93C5FD',
+    shadow: 'rgba(37, 99, 235, 0.22)',
+    accent: '#1D4ED8',
+  },
+  {
+    cardBg: '#F5F3FF',
+    border: '#C4B5FD',
+    shadow: 'rgba(124, 58, 237, 0.22)',
+    accent: '#6D28D9',
+  },
+  {
+    cardBg: '#ECFDF5',
+    border: '#6EE7B7',
+    shadow: 'rgba(5, 150, 105, 0.22)',
+    accent: '#047857',
+  },
+  {
+    cardBg: '#FFFBEB',
+    border: '#FCD34D',
+    shadow: 'rgba(217, 119, 6, 0.22)',
+    accent: '#B45309',
+  },
+  {
+    cardBg: '#FDF2F8',
+    border: '#F9A8D4',
+    shadow: 'rgba(219, 39, 119, 0.22)',
+    accent: '#BE185D',
+  },
+  {
+    cardBg: '#ECFEFF',
+    border: '#67E8F9',
+    shadow: 'rgba(8, 145, 178, 0.22)',
+    accent: '#0E7490',
+  },
+  {
+    cardBg: '#FFF7ED',
+    border: '#FDBA74',
+    shadow: 'rgba(234, 88, 12, 0.22)',
+    accent: '#C2410C',
+  },
+  {
+    cardBg: '#EEF2FF',
+    border: '#A5B4FC',
+    shadow: 'rgba(79, 70, 229, 0.22)',
+    accent: '#4338CA',
+  },
+];
+
+let lastPickedColorIdx = -1;
+
+function pickNextRandomColorIdx(): number {
+  let nextIdx = Math.floor(Math.random() * HOVER_COLOR_THEMES.length);
+  if (nextIdx === lastPickedColorIdx) {
+    nextIdx =
+      (nextIdx + 1 + Math.floor(Math.random() * (HOVER_COLOR_THEMES.length - 1))) %
+      HOVER_COLOR_THEMES.length;
+  }
+  lastPickedColorIdx = nextIdx;
+  return nextIdx;
+}
+
 export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
   const slides = useMemo(() => {
     if (service.gallery && service.gallery.length > 0) {
@@ -18,6 +95,10 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isCardHovered, setIsCardHovered] = useState(false);
+  const [hoverColorIdx, setHoverColorIdx] = useState(0);
+
+  const activeTheme = isCardHovered ? HOVER_COLOR_THEMES[hoverColorIdx] : null;
 
   const total = slides.length;
   const hasMultiple = total > 1;
@@ -59,8 +140,30 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
     setActiveIndex(idx);
   };
 
+  const handleCardEnter = () => {
+    setHoverColorIdx(pickNextRandomColorIdx());
+    setIsCardHovered(true);
+  };
+
+  const handleCardLeave = () => {
+    setIsCardHovered(false);
+  };
+
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-red-200 hover:shadow-xl hover:shadow-red-900/8">
+    <article
+      onMouseEnter={handleCardEnter}
+      onMouseLeave={handleCardLeave}
+      style={
+        activeTheme
+          ? {
+              backgroundColor: activeTheme.cardBg,
+              borderColor: activeTheme.border,
+              boxShadow: `0 20px 32px -12px ${activeTheme.shadow}`,
+            }
+          : undefined
+      }
+      className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1"
+    >
       {/* Image Header with Auto-Slider & Left/Right Arrows */}
       <div
         className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100"
@@ -141,7 +244,10 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="font-display text-lg sm:text-xl font-medium text-slate-900 transition-colors group-hover:text-red-700">
+        <h3
+          className="font-display text-lg sm:text-xl font-medium text-slate-900 transition-colors"
+          style={activeTheme ? { color: activeTheme.accent } : undefined}
+        >
           <Link to={`/services/${service.slug}`}>{service.title}</Link>
         </h3>
 
@@ -154,7 +260,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
           {service.subServices.slice(0, 3).map((sub) => (
             <li
               key={sub}
-              className="rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700"
+              className="rounded-md bg-white/80 border border-slate-200/70 px-2.5 py-1 text-[11px] font-medium text-slate-700"
             >
               {sub}
             </li>
@@ -162,10 +268,11 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
         </ul>
 
         {/* Footer Actions */}
-        <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+        <div className="mt-auto pt-4 border-t border-slate-200/60 flex items-center justify-between gap-3">
           <Link
             to={`/services/${service.slug}`}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-700 transition-colors hover:text-red-900 focus:outline-none focus-visible:underline"
+            style={activeTheme ? { color: activeTheme.accent } : undefined}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-red-700 transition-colors focus:outline-none focus-visible:underline"
           >
             <span>View Details</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -176,7 +283,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Enquire about ${service.title} on WhatsApp`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/80 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-500 hover:text-white hover:border-emerald-500"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/80 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500 hover:text-white hover:border-emerald-500"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             <span>Enquire</span>

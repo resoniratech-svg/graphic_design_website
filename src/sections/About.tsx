@@ -45,7 +45,7 @@ export const About: React.FC = () => {
   return (
     <section
       id="about"
-      className="py-16 sm:py-22 bg-slate-50 border-t border-slate-200/70"
+      className="py-16 sm:py-22 bg-gradient-to-br from-orange-100/70 via-amber-100/60 to-sky-100/70 bg-animated-pastel border-t border-amber-200/60"
     >
       <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">

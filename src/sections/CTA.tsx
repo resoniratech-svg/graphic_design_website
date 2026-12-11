@@ -8,7 +8,7 @@ export const CTA: React.FC = () => {
   };
 
   return (
-    <section className="py-14 sm:py-20 bg-white">
+    <section className="py-14 sm:py-20 bg-gradient-to-br from-amber-100/65 via-rose-100/60 to-sky-100/60 bg-animated-pastel">
       <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-red-950 to-slate-900 px-6 py-12 sm:px-12 sm:py-16 shadow-2xl shadow-red-950/20">
           {/* Subtle decorative radial lights */}
@@ -42,7 +42,7 @@ export const CTA: React.FC = () => {
                 onClick={scrollToContact}
                 className="w-full sm:w-auto cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm sm:text-base font-medium text-slate-900 shadow-lg transition-all duration-200 hover:bg-amber-50 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                <span>Contact Us</span>
+                <span>Contact</span>
                 <ArrowRight className="h-4 w-4 text-red-600" />
               </button>
 

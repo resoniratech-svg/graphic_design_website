@@ -4,75 +4,36 @@ import { SectionHeading } from '../components/SectionHeading';
 import { ServiceCard } from '../components/ServiceCard';
 import { SERVICES } from '../data/services';
 
-type ServiceGroup =
-  | 'All Services'
-  | 'Marketing & Signage'
-  | 'Identity & Office'
-  | 'Events & Hospitality'
-  | 'Rapid Print & Finishing';
-
-const SERVICE_GROUPS: { label: ServiceGroup; slugs?: string[] }[] = [
-  { label: 'All Services' },
-  {
-    label: 'Marketing & Signage',
-    slugs: [
-      'pamphlet-printing',
-      'brochure-printing',
-      'flex-printing',
-      'poster-printing',
-      'sticker-printing',
-    ],
-  },
-  {
-    label: 'Identity & Office',
-    slugs: [
-      'id-card-printing',
-      'visiting-cards',
-      'letterhead-printing',
-      'certificate-printing',
-      'logo-and-graphic-designing',
-    ],
-  },
-  {
-    label: 'Events & Hospitality',
-    slugs: ['invitation-cards', 'menu-card-printing'],
-  },
-  {
-    label: 'Rapid Print & Finishing',
-    slugs: [
-      'rapid-print-and-lamination',
-      'program-and-die-cutting',
-      'wiro-spiral-binding',
-    ],
-  },
-];
-
 export const Services: React.FC = () => {
-  const [activeGroup, setActiveGroup] = useState<ServiceGroup>('All Services');
+  const [selectedSlug, setSelectedSlug] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredServices = useMemo(() => {
-    const groupDef = SERVICE_GROUPS.find((g) => g.label === activeGroup);
-    const byGroup = groupDef?.slugs
-      ? SERVICES.filter((s) => groupDef.slugs!.includes(s.slug))
-      : SERVICES;
+    const byService =
+      selectedSlug === 'all'
+        ? SERVICES
+        : SERVICES.filter((service) => service.slug === selectedSlug);
 
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return byGroup;
+    if (!q) return byService;
 
-    return byGroup.filter(
+    return byService.filter(
       (service) =>
         service.title.toLowerCase().includes(q) ||
         service.shortDescription.toLowerCase().includes(q) ||
         service.subServices.some((sub) => sub.toLowerCase().includes(q)) ||
         service.idealFor.some((useCase) => useCase.toLowerCase().includes(q))
     );
-  }, [activeGroup, searchQuery]);
+  }, [selectedSlug, searchQuery]);
+
+  const handleSelectService = (slug: string) => {
+    setSelectedSlug(slug);
+  };
 
   return (
     <section
       id="services"
-      className="py-16 sm:py-22 bg-slate-50/90 border-t border-slate-200/70"
+      className="py-16 sm:py-22 bg-gradient-to-br from-rose-100/80 via-amber-100/65 to-sky-100/75 bg-animated-pastel border-t border-rose-200/60"
     >
       <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -81,54 +42,71 @@ export const Services: React.FC = () => {
           subtitle="From everyday business essentials and rapid Konica Minolta prints to lamination, die cutting, wiro spiral binding, and large-format branding—explore our 15 specialized solutions."
         />
 
-        {/* User-Friendly Category Tabs + Instant Search */}
-        <div className="mb-10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-3 sm:p-4 shadow-xs">
-          <div
-            role="group"
-            aria-label="Filter printing services by category"
-            className="flex flex-wrap items-center gap-1.5 sm:gap-2"
+        {/* All Service Name Filter Pills (Matching Clean Rounded-Full Pill Bar) */}
+        <div
+          role="group"
+          aria-label="Filter printing services by service name"
+          className="mb-6 flex flex-wrap items-center justify-center gap-2"
+        >
+          <button
+            type="button"
+            aria-pressed={selectedSlug === 'all'}
+            onClick={() => handleSelectService('all')}
+            className={`cursor-pointer rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
+              selectedSlug === 'all'
+                ? 'bg-gradient-to-r from-red-600 to-amber-500 text-white shadow-md shadow-red-600/20'
+                : 'bg-white text-slate-700 border border-slate-200 hover:border-red-300 hover:text-red-700'
+            }`}
           >
-            {SERVICE_GROUPS.map((group) => {
-              const isActive = activeGroup === group.label;
-              return (
-                <button
-                  key={group.label}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => setActiveGroup(group.label)}
-                  className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
-                    isActive
-                      ? 'bg-gradient-to-r from-red-600 to-amber-500 text-white shadow-sm shadow-red-600/20'
-                      : 'bg-slate-50 text-slate-700 hover:bg-red-50 hover:text-red-700'
-                  }`}
-                >
-                  {group.label}
-                </button>
-              );
-            })}
-          </div>
+            All
+          </button>
 
-          <div className="relative w-full lg:w-72 shrink-0">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search e.g. visiting card, flex, wiro..."
-              aria-label="Search printing services"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/80 pl-10 pr-9 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-red-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-600/20"
-            />
-            {searchQuery && (
+          {SERVICES.map((service) => {
+            const isActive = selectedSlug === service.slug;
+            return (
               <button
+                key={service.id}
                 type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear service search"
-                className="cursor-pointer absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+                aria-pressed={isActive}
+                onClick={() => handleSelectService(service.slug)}
+                className={`cursor-pointer rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
+                  isActive
+                    ? 'bg-gradient-to-r from-red-600 to-amber-500 text-white shadow-md shadow-red-600/20'
+                    : 'bg-white text-slate-700 border border-slate-200 hover:border-red-300 hover:text-red-700'
+                }`}
               >
-                <X className="h-3.5 w-3.5" />
+                {service.title}
               </button>
-            )}
-          </div>
+            );
+          })}
+        </div>
+
+        {/* Centered Keyword Search Bar */}
+        <div className="mb-10 mx-auto max-w-md relative">
+          <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              if (selectedSlug !== 'all' && e.target.value.trim()) {
+                setSelectedSlug('all');
+              }
+            }}
+            placeholder="Search e.g. visiting card, flex, wiro..."
+            aria-label="Search printing services"
+            className="w-full rounded-full border border-slate-200 bg-white/95 pl-11 pr-10 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs transition-colors focus:border-red-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-600/20"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear service search"
+              className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
 
         {filteredServices.length > 0 ? (
@@ -149,12 +127,12 @@ export const Services: React.FC = () => {
             <button
               type="button"
               onClick={() => {
-                setActiveGroup('All Services');
+                setSelectedSlug('all');
                 setSearchQuery('');
               }}
-              className="mt-4 cursor-pointer rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700"
+              className="mt-4 cursor-pointer rounded-xl bg-red-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-red-700"
             >
-              Show All 15 Services
+              Show All {SERVICES.length} Services
             </button>
           </div>
         )}

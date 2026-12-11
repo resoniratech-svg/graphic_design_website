@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, Menu, MessageCircle, X } from 'lucide-react';
+import { ArrowRight, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { buildWhatsAppUrl, siteConfig } from '../config/siteConfig';
 import omsaiLogo from '../assets/images/omsai-logo.png';
 
@@ -12,9 +12,8 @@ interface NavLinkItem {
 const NAV_LINKS: NavLinkItem[] = [
   { label: 'Home', sectionId: 'home' },
   { label: 'Services', sectionId: 'services' },
-  { label: 'Portfolio', sectionId: 'portfolio' },
   { label: 'About Us', sectionId: 'about' },
-  { label: 'Contact Us', sectionId: 'contact' },
+  { label: 'Contact', sectionId: 'contact' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -58,61 +57,82 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full transition-all duration-300 bg-gradient-to-r from-sky-100/90 via-rose-50/85 to-amber-100/90 bg-animated-pastel backdrop-blur-md ${
         isScrolled
-          ? 'bg-white/94 backdrop-blur-md border-b border-slate-200/80 shadow-sm shadow-slate-900/5'
-          : 'bg-white/98 backdrop-blur-sm border-b border-slate-100'
+          ? 'shadow-md shadow-slate-900/8'
+          : 'border-b border-white/70'
       }`}
     >
-      {/* Signature Omsai Brand Registration Accent Bar */}
-      <div aria-hidden="true" className="grid grid-cols-4 h-1 w-full">
-        <div className="bg-red-600" />
-        <div className="bg-amber-400" />
-        <div className="bg-slate-900" />
-        <div className="bg-red-700" />
-      </div>
+      {/* Seamless White Top Cap Connecting the Curved Center Wave */}
+      <div aria-hidden="true" className="hidden lg:block h-2 w-full bg-white" />
 
-      <div className="mx-auto flex h-18 sm:h-20 max-w-[1480px] items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Official Omsai Graphics Logo */}
+      <div className="mx-auto flex h-[66px] sm:h-[74px] max-w-[1480px] items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Left Floating Brand Pill */}
         <Link
           to="/"
           onClick={() => handleSectionNav('home')}
-          className="group flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded-xl py-1"
+          className="group inline-flex items-center gap-2 sm:gap-3 rounded-full bg-white/95 px-2.5 sm:px-4 py-1 sm:py-1.5 shadow-sm shadow-slate-900/6 ring-1 ring-white/90 transition-all duration-300 hover:shadow-md hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
           aria-label={`${siteConfig.businessName} Home`}
         >
-          <div className="flex items-center justify-center rounded-xl bg-gradient-to-r from-red-600 to-red-700 px-3.5 py-1.5 shadow-md shadow-red-600/20 ring-1 ring-red-700/30 transition-transform duration-300 group-hover:scale-[1.03]">
+          <div className="flex items-center justify-center rounded-full bg-gradient-to-r from-red-600 to-red-700 px-2.5 sm:px-3 py-1 shadow-xs ring-1 ring-red-700/20">
             <img
               src={omsaiLogo}
               alt="Omsai Graphics — Design that Inspire"
-              className="h-11 sm:h-13 w-auto object-contain"
+              className="h-7 sm:h-9 w-auto object-contain"
             />
           </div>
+          <span className="font-display text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900 whitespace-nowrap pr-1">
+            OMSAI <span className="text-red-600">GRAPHICS</span>
+          </span>
         </Link>
 
-        {/* Desktop Horizontal Navigation */}
-        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-2">
-          {NAV_LINKS.map((item) => (
-            <button
-              key={item.sectionId}
-              type="button"
-              onClick={() => handleSectionNav(item.sectionId)}
-              className="relative cursor-pointer rounded-lg px-3.5 py-2 font-display text-base font-bold tracking-wide text-orange-600 transition-colors hover:bg-orange-50/90 hover:text-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
-
-        {/* Desktop CTA + Mobile Toggle */}
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => handleSectionNav('contact')}
-            className="hidden sm:inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-4 py-2.5 text-sm font-medium text-white shadow-md shadow-red-600/20 transition-all duration-200 hover:from-red-700 hover:to-amber-600 hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"
+        {/* Center Curved Wave Navigation Dock (matches curved organic cutout style) */}
+        <div className="hidden lg:flex items-start self-start drop-shadow-[0_6px_14px_rgba(15,23,42,0.06)]">
+          <svg
+            viewBox="0 0 56 58"
+            className="h-[58px] w-14 shrink-0"
+            preserveAspectRatio="none"
+            aria-hidden="true"
           >
-            <span>Get a Quote</span>
-            <ArrowRight className="h-4 w-4" />
-          </button>
+            <path d="M0 0 L56 0 L56 58 L50 58 C32 58 24 0 0 0 Z" fill="#ffffff" />
+          </svg>
+
+          <nav
+            aria-label="Primary Navigation"
+            className="flex h-[58px] items-center gap-1.5 bg-white px-3 pb-1"
+          >
+            {NAV_LINKS.map((item) => (
+              <button
+                key={item.sectionId}
+                type="button"
+                onClick={() => handleSectionNav(item.sectionId)}
+                className="relative cursor-pointer rounded-full px-3.5 py-1.5 font-display text-base font-bold tracking-wide text-orange-600 transition-colors hover:bg-orange-50/90 hover:text-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          <svg
+            viewBox="0 0 56 58"
+            className="h-[58px] w-14 shrink-0"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M0 0 L56 0 C32 0 24 58 6 58 L0 58 Z" fill="#ffffff" />
+          </svg>
+        </div>
+
+        {/* Right Floating Phone Pill + Mobile Toggle */}
+        <div className="flex items-center gap-2.5">
+          <a
+            href={siteConfig.contact.phoneHref}
+            aria-label={`Call ${siteConfig.businessName} at ${siteConfig.contact.phoneDisplay}`}
+            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-white/95 px-4 sm:px-5 py-2 sm:py-2.5 text-sm font-bold text-slate-800 shadow-sm shadow-slate-900/6 ring-1 ring-white/90 transition-all duration-200 hover:bg-orange-50 hover:text-orange-700 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 whitespace-nowrap"
+          >
+            <Phone className="h-4 w-4 shrink-0 text-orange-600" />
+            <span>{siteConfig.contact.phoneDisplay}</span>
+          </a>
 
           <button
             type="button"
@@ -120,7 +140,7 @@ export const Navbar: React.FC = () => {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex lg:hidden h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-red-50 hover:text-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+            className="inline-flex lg:hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/95 text-slate-700 shadow-sm ring-1 ring-white/90 transition-colors hover:bg-orange-50 hover:text-orange-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -154,14 +174,14 @@ export const Navbar: React.FC = () => {
             ))}
 
             <div className="pt-3 mt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={() => handleSectionNav('contact')}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-4 py-3 text-sm font-medium text-white shadow-sm"
+              <a
+                href={siteConfig.contact.phoneHref}
+                aria-label={`Call ${siteConfig.businessName} at ${siteConfig.contact.phoneDisplay}`}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 px-4 py-3 text-sm font-medium text-white shadow-sm"
               >
-                <span>Get a Quote</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
+                <Phone className="h-4 w-4 shrink-0" />
+                <span>{siteConfig.contact.phoneDisplay}</span>
+              </a>
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"

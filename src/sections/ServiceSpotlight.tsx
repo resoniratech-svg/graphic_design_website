@@ -159,9 +159,17 @@ export const ServiceSpotlight: React.FC = () => {
   return (
     <section
       id="service-spotlight"
-      className="py-14 sm:py-20 bg-white border-b border-slate-100"
+      className="relative overflow-hidden pt-10 pb-14 sm:pt-12 sm:pb-18 bg-gradient-to-br from-amber-100/75 via-rose-50/90 to-sky-100/70 bg-animated-pastel border-b border-amber-200/70"
     >
-      <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
+      <div
+        aria-hidden="true"
+        className="animate-orb-float pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-amber-300/40 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-orb-drift pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-rose-300/35 blur-3xl"
+      />
+      <div className="relative mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={`All ${total} Print Samples`}
           title="Every Printing Sample, One by One"
@@ -174,7 +182,7 @@ export const ServiceSpotlight: React.FC = () => {
             {/* Left Column: Pure Borderless Image with 3D Book Page-Turn Animation */}
             <div className="lg:col-span-7 relative h-[300px] sm:h-[400px] lg:h-[430px] overflow-hidden book-perspective">
               {/* Base Image Layer Underneath */}
-              <div className="absolute inset-0 z-0 flex items-center justify-center bg-white">
+              <div className="absolute inset-0 z-0 flex items-center justify-center bg-transparent">
                 <img
                   src={baseSlide.src}
                   alt={baseSlide.alt}
@@ -184,7 +192,7 @@ export const ServiceSpotlight: React.FC = () => {
                   <div
                     key={`shadow-${flipId}`}
                     aria-hidden="true"
-                    className="animate-spotlight-book-shadow pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/25 via-slate-900/10 to-transparent"
+                    className="animate-spotlight-book-shadow pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/20 via-slate-900/8 to-transparent"
                   />
                 )}
               </div>
@@ -201,7 +209,7 @@ export const ServiceSpotlight: React.FC = () => {
                   }`}
                 >
                   {/* Front Face of Turning Page */}
-                  <div className="book-page-face absolute inset-0 flex items-center justify-center overflow-hidden bg-white">
+                  <div className="book-page-face absolute inset-0 flex items-center justify-center overflow-hidden bg-[#FFF5EC]">
                     <img
                       src={turningSlide.src}
                       alt=""
@@ -211,7 +219,7 @@ export const ServiceSpotlight: React.FC = () => {
                   </div>
 
                   {/* Reverse Paper Back of Turning Page */}
-                  <div className="book-page-back absolute inset-0 overflow-hidden bg-gradient-to-r from-slate-100 via-white to-slate-50" />
+                  <div className="book-page-back absolute inset-0 overflow-hidden bg-gradient-to-r from-amber-100/80 via-[#FFF8F2] to-rose-50" />
                 </div>
               )}
             </div>
@@ -368,7 +376,7 @@ export const ServiceSpotlight: React.FC = () => {
                     className={`cursor-pointer inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium transition-all ${
                       isActive
                         ? 'bg-gradient-to-r from-red-600 to-amber-500 text-white shadow-sm'
-                        : 'bg-slate-50 text-slate-600 hover:bg-red-50 hover:text-red-700'
+                        : 'bg-white/90 border border-amber-200/60 text-slate-600 hover:bg-red-50 hover:text-red-700'
                     }`}
                   >
                     <span className={isActive ? 'text-amber-100' : 'text-slate-400'}>

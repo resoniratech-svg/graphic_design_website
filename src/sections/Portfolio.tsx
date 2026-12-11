@@ -55,7 +55,7 @@ export const Portfolio: React.FC = () => {
   return (
     <section
       id="portfolio"
-      className="py-16 sm:py-22 bg-slate-50 border-t border-slate-200/70"
+      className="py-16 sm:py-22 bg-gradient-to-br from-sky-100/75 via-indigo-100/55 to-rose-100/70 bg-animated-pastel border-t border-sky-200/60"
     >
       <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <SectionHeading

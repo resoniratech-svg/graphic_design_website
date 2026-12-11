@@ -3,7 +3,6 @@ import { Hero } from '../sections/Hero';
 import { ServiceSpotlight } from '../sections/ServiceSpotlight';
 import { Services } from '../sections/Services';
 import { WhyChooseUs } from '../sections/WhyChooseUs';
-import { Portfolio } from '../sections/Portfolio';
 import { HowItWorks } from '../sections/HowItWorks';
 import { CTA } from '../sections/CTA';
 import { About } from '../sections/About';
@@ -13,10 +12,9 @@ export const Home: React.FC = () => {
   return (
     <main>
       <Hero />
-      <ServiceSpotlight />
       <Services />
+      <ServiceSpotlight />
       <WhyChooseUs />
-      <Portfolio />
       <HowItWorks />
       <CTA />
       <About />

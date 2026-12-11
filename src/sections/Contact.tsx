@@ -106,7 +106,10 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-22 bg-white border-t border-slate-200/70">
+    <section
+      id="contact"
+      className="py-16 sm:py-22 bg-gradient-to-br from-rose-100/70 via-amber-50/80 to-sky-100/65 bg-animated-pastel border-t border-rose-200/60"
+    >
       <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Get In Touch"
@@ -117,7 +120,7 @@ export const Contact: React.FC = () => {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Column: Contact Details + Map */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl border border-slate-200/85 bg-slate-50/70 p-6 space-y-5">
+            <div className="rounded-2xl border border-slate-200/85 bg-white/95 shadow-sm p-6 space-y-5">
               <h3 className="font-display text-lg font-medium text-slate-900">
                 Studio Contact Details
               </h3>
